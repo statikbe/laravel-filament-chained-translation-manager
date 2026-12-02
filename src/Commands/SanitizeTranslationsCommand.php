@@ -5,8 +5,9 @@ namespace Statikbe\FilamentTranslationManager\Commands;
 use Illuminate\Console\Command;
 
 /**
- * The deprecated `filament-translation-manager:sanitize` command. It runs `chainedtranslator:sanitize` of the Laravel
- * Chained Translator, which now sanitizes the custom translations.
+ * Runs `chainedtranslator:sanitize` of the Laravel Chained Translator, which now sanitizes the custom translations.
+ *
+ * @deprecated since v4.7: use `php artisan chainedtranslator:sanitize` instead.
  */
 class SanitizeTranslationsCommand extends Command
 {

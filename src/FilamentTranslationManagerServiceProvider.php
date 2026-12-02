@@ -23,6 +23,7 @@ class FilamentTranslationManagerServiceProvider extends PackageServiceProvider
             ->hasViews()
             ->hasTranslations()
             ->hasConfigFile()
+            // @phpstan-ignore classConstant.deprecatedClass (the deprecated command stays available until it is removed)
             ->hasCommand(SanitizeTranslationsCommand::class);
     }
 
