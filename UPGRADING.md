@@ -2,6 +2,18 @@
 
 Because there are sometimes breaking changes, an upgrade may not always be easy. There might be edge cases that this guide does not cover. Feel free to help improve this guide.
 
+## From 4.6 to 4.7
+
+- The package now requires `statikbe/laravel-chained-translator` `^3.1`, which sanitizes the HTML. Nothing changes in
+  what is removed or kept.
+- The allowed elements, attributes and links are now set in `sanitize_html` of the Laravel Chained Translator config
+  (`config/laravel-chained-translator.php`). If you published this package's config and changed `allowed_elements`,
+  `allowed_link_schemes` or `allow_relative_links`, those settings are still used, but they are deprecated: move them
+  to the Laravel Chained Translator config. `sanitize_html.enabled` stays in this package's config.
+- `php artisan filament-translation-manager:sanitize` is deprecated. Use `php artisan chainedtranslator:sanitize`.
+  It now checks every locale in the custom lang directory, also the ones that are not configured in this package, and
+  translations nested in arrays.
+
 ## From 4.5 to 4.6
 
 - Unsafe HTML is now removed from translations when they are saved (see "Sanitizing HTML" in the README). Formatting

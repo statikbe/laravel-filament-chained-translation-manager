@@ -7,10 +7,10 @@ use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
 use Statikbe\FilamentTranslationManager\FilamentTranslationManager;
-use Statikbe\FilamentTranslationManager\Support\TranslationHtmlSanitizer;
 use Statikbe\LaravelChainedTranslator\ChainedTranslationManager;
 use Statikbe\LaravelChainedTranslator\Exceptions\InvalidTranslationPathException;
 use Statikbe\LaravelChainedTranslator\Exceptions\SaveTranslationFileException;
+use Statikbe\LaravelChainedTranslator\Sanitizing\TranslationHtmlSanitizer;
 
 class TranslationEditForm extends Component
 {
