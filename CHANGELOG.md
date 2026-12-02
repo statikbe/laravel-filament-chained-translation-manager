@@ -2,6 +2,14 @@
 
 All notable changes to `laravel-filament-chained-translation-manager` will be documented in this file.
 
+## v4.7.0 - 2026-12-02
+
+### What's Changed
+
+* Use the HTML sanitizer of the Laravel Chained Translator by @sten in https://github.com/statikbe/laravel-filament-chained-translation-manager/pull/74
+
+**Full Changelog**: https://github.com/statikbe/laravel-filament-chained-translation-manager/compare/v4.6.1...v4.7.0
+
 ## v4.6.1 - 2026-11-25
 
 ### What's Changed
