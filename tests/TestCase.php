@@ -25,6 +25,7 @@ use Statikbe\FilamentTranslationManager\Tests\Fixtures\TestPanelProvider;
 use Statikbe\LaravelChainedTranslator\ChainedTranslationManager;
 use Statikbe\LaravelChainedTranslator\ChainedTranslatorConfig;
 use Statikbe\LaravelChainedTranslator\ChainLoader;
+use Statikbe\LaravelChainedTranslator\Sanitizing\TranslationHtmlSanitizer;
 use Statikbe\LaravelChainedTranslator\TranslationServiceProvider;
 
 abstract class TestCase extends Orchestra
@@ -112,6 +113,7 @@ abstract class TestCase extends Orchestra
             $app->make(ChainLoader::class),
             $this->customLangPath,
             $app->make(ChainedTranslatorConfig::class),
+            $app->make(TranslationHtmlSanitizer::class),
         ));
     }
 

@@ -166,53 +166,43 @@ placeholder, so make sure your application only passes safe URLs (e.g. no `javas
 {!! __('messages.terms', ['url' => route('terms')]) !!}
 ```
 
-You can change the allowed elements, their attributes and the allowed link schemes:
+The sanitizer comes from the [Laravel Chained Translator](https://github.com/statikbe/laravel-chained-translator).
+You can change the allowed elements, their attributes and the allowed link schemes in `sanitize_html` of its config,
+`config/laravel-chained-translator.php`:
+
+```bash
+php artisan vendor:publish --provider="Statikbe\LaravelChainedTranslator\TranslationServiceProvider" --tag=config
+```
 
 ```php
 'sanitize_html' => [
-    'enabled' => true,
     'allowed_elements' => [
         'a' => ['href', 'title', 'target', 'rel'],
         'strong' => [],
-        'em' => [],
-        'b' => [],
-        'i' => [],
-        'u' => [],
-        'p' => [],
-        'br' => [],
-        'span' => [],
-        'sup' => [],
-        'sub' => [],
-        'small' => [],
-        's' => [],
-        'del' => [],
-        'mark' => [],
-        'abbr' => ['title'],
-        'code' => [],
-        'blockquote' => [],
-        'h1' => [],
-        'h2' => [],
-        'h3' => [],
-        'h4' => [],
-        'h5' => [],
-        'h6' => [],
-        'ul' => [],
-        'ol' => [],
-        'li' => [],
+        // ...
     ],
     'allowed_link_schemes' => ['https', 'http', 'mailto'],
     'allow_relative_links' => true,
 ],
 ```
 
-Set `enabled` to `false` to save translations unchanged. Only do this if every user who can edit translations may also
-run scripts in the browsers of all your users.
+Before v4.7, these were set in `sanitize_html` of this package's config. That still works, but is deprecated: move
+them to the config of the Laravel Chained Translator.
+
+To save translations unchanged, set `enabled` to `false` in this package's config. Only do this if every user who
+can edit translations may also run scripts in the browsers of all your users.
+
+```php
+'sanitize_html' => [
+    'enabled' => true,
+],
+```
 
 To sanitize the translations that were saved before, run:
 
 ```bash
-php artisan filament-translation-manager:sanitize --dry-run   # list the translations that would change
-php artisan filament-translation-manager:sanitize
+php artisan chainedtranslator:sanitize --dry-run   # list the translations that would change
+php artisan chainedtranslator:sanitize
 ```
 
 ### Navigation Group

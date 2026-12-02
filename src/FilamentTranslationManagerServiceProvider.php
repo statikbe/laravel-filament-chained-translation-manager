@@ -8,8 +8,9 @@ use Spatie\LaravelPackageTools\PackageServiceProvider;
 use Statikbe\FilamentTranslationManager\Commands\SanitizeTranslationsCommand;
 use Statikbe\FilamentTranslationManager\Http\Livewire\TranslationEditForm;
 use Statikbe\FilamentTranslationManager\Pages\TranslationManagerPage;
-use Statikbe\FilamentTranslationManager\Support\TranslationHtmlSanitizer;
 use Statikbe\FilamentTranslationManager\Widgets\TranslationStatusWidget;
+use Statikbe\LaravelChainedTranslator\ChainedTranslatorConfig;
+use Statikbe\LaravelChainedTranslator\Sanitizing\TranslationHtmlSanitizer;
 
 class FilamentTranslationManagerServiceProvider extends PackageServiceProvider
 {
@@ -27,7 +28,31 @@ class FilamentTranslationManagerServiceProvider extends PackageServiceProvider
 
     public function packageRegistered(): void
     {
-        $this->app->bind(TranslationHtmlSanitizer::class, fn () => TranslationHtmlSanitizer::fromConfig());
+        // The Laravel Chained Translator binds the sanitizer, so the translation manager and its sanitize
+        // command use the same allowed HTML.
+        $this->app->extend(TranslationHtmlSanitizer::class, fn (TranslationHtmlSanitizer $sanitizer) => self::withDeprecatedConfig($sanitizer));
+    }
+
+    /**
+     * Before v4.7, the allowed HTML was set in this package's config. A published config that still sets it, is used
+     * instead of the config of the Laravel Chained Translator, per setting.
+     */
+    private static function withDeprecatedConfig(TranslationHtmlSanitizer $sanitizer): TranslationHtmlSanitizer
+    {
+        $config = config('filament-translation-manager.sanitize_html');
+        $deprecatedKeys = ['allowed_elements', 'allowed_link_schemes', 'allow_relative_links'];
+
+        if (! is_array($config) || array_intersect_key($config, array_flip($deprecatedKeys)) === []) {
+            return $sanitizer;
+        }
+
+        $coreConfig = new ChainedTranslatorConfig;
+
+        return new TranslationHtmlSanitizer(
+            $config['allowed_elements'] ?? $coreConfig->getSanitizeAllowedElements(),
+            $config['allowed_link_schemes'] ?? $coreConfig->getSanitizeAllowedLinkSchemes(),
+            (bool) ($config['allow_relative_links'] ?? $coreConfig->shouldSanitizeAllowRelativeLinks()),
+        );
     }
 
     public function packageBooted(): void
